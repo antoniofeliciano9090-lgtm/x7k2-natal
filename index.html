@@ -1048,7 +1048,7 @@ function tocaMusica(m, d, b) {
     });
     cont.textContent = (ordem[0] + 1) + " / " + N;
   }
-  function som() { try { if (typeof SOM !== "undefined" && SOM.foto) SOM.foto(); } catch (e) {} }
+  function som() { /* mural sem som de página */ }
   function voa(dir, depois) {
     const idx = ordem[0], c = cards[idx];
     c.classList.remove("arrasta");
