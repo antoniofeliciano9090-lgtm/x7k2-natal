@@ -126,11 +126,12 @@ main{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:max(env(s
 main{padding-bottom:96px}
 .abas{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(36,18,30,.78);border:1px solid var(--ouro);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .abas button{border:0;background:none;color:#fff3e4;font-size:1rem;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+@media(max-width:480px){.abas{gap:1px;padding:4px}.abas button{padding:9px 9px;font-size:.8rem}}
 .abas button.on{background:linear-gradient(var(--r3),#ff6fa0);color:#3a1020;font-weight:600}
-#aba2{position:fixed;inset:0;z-index:10;overflow-y:auto;overflow-x:hidden;padding:20px 16px 110px;display:none;color:#fff3e4;text-align:center;-webkit-overflow-scrolling:touch}
-#aba2.on{display:block}
-#aba2 h2{font-family:var(--mao);font-size:2.3rem;line-height:1.1;margin-top:46px;text-shadow:0 0 18px rgba(255,200,120,.45)}
-#aba2 .sub{opacity:.85;font-size:.95rem;margin:4px 0 8px}
+#aba2,#aba3{position:fixed;inset:0;z-index:10;overflow-y:auto;overflow-x:hidden;padding:20px 16px 110px;display:none;color:#fff3e4;text-align:center;-webkit-overflow-scrolling:touch}
+#aba2.on,#aba3.on{display:block}
+#aba2 h2,#aba3 h2{font-family:var(--mao);font-size:2.3rem;line-height:1.1;margin-top:46px;text-shadow:0 0 18px rgba(255,200,120,.45)}
+#aba2 .sub,#aba3 .sub{opacity:.85;font-size:.95rem;margin:4px 0 8px}
 #globoBox{position:relative;width:min(100%,430px);height:min(62vh,470px);margin:0 auto}
 #globoBox canvas{width:100%!important;height:100%!important;display:block;touch-action:pan-y;cursor:grab}
 #globoBox .carr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1rem;opacity:.9}
@@ -220,7 +221,7 @@ main{padding-bottom:96px}
 </main>
 
 
-<nav class="abas" id="abas"><button class="on" id="tab1">🎄 Árvore</button><button id="tab2">❄️ Globo e músicas</button></nav>
+<nav class="abas" id="abas"><button class="on" id="tab1">🎄 Árvore</button><button id="tab2">❄️ Globo e músicas</button><button id="tab3">🎶 Músicas de Natal</button></nav>
 <section id="aba2" aria-label="Globo de neve e músicas">
   <h2>O nosso globo de neve</h2>
   <p class="sub" id="subGlobo">Arraste para girar. Toque para sacudir.</p>
@@ -239,6 +240,13 @@ main{padding-bottom:96px}
   <div class="pilha" id="pilha"></div>
   <div class="mctl"><button id="mAnt" aria-label="Foto anterior">‹</button><span id="mCont">1 / 13</span><button id="mProx" aria-label="Próxima foto">›</button><button id="mAuto">▶ Passar sozinho</button></div>
   <p class="mdica">Arraste a foto para o lado, ou toque nela.</p>
+</section>
+
+<section id="aba3" aria-label="Nossas músicas de natal">
+  <h2>Nossas músicas de natal</h2>
+  <p class="sub">As que tocam no nosso Natal. Toque no disco. 🎄</p>
+  <div class="jb" id="jb3"></div>
+  <p class="amor">Que todo Natal da gente tenha trilha sonora. ❤</p>
 </section>
 
 <div class="fundo" id="modal">
@@ -584,6 +592,11 @@ const MUSICAS = [
   { titulo: "Ghost Town", artista: "Madonna", dedic: "Uma das primeiras que você me mandou. Eu valorizo muito essa.", arquivo: "musicas/ghosttown.mp3" },
   { titulo: "Creep", artista: "Radiohead", dedic: "Cause you're so special.", arquivo: "musicas/creep.mp3" }
 ];
+const MUSICAS_NATAL = [
+  { titulo: "All I Want for Christmas Is You", artista: "Mariah Carey", dedic: "Meu único desejo de Natal é você.", arquivo: "musicas/all-i-want.mp3" },
+  { titulo: "True Colors", artista: "Cyndi Lauper", dedic: "Eu amo as suas cores de verdade.", arquivo: "musicas/true-colors.mp3" },
+  { titulo: "Snowman", artista: "Sia", dedic: "Para o nosso globo de neve.", arquivo: "musicas/snowman.mp3" }
+];
 const FRASES = [
   "Dentro desse globo cabe um Natal inteiro. O melhor dele é você.",
   "Cada floco aqui é um motivo para eu te amar.",
@@ -599,7 +612,9 @@ function aba(n) {
   faseAtiva = n;
   $("tab1").classList.toggle("on", n === 1);
   $("tab2").classList.toggle("on", n === 2);
+  $("tab3").classList.toggle("on", n === 3);
   $("aba2").classList.toggle("on", n === 2);
+  $("aba3").classList.toggle("on", n === 3);
   document.querySelector("main").style.display = n === 1 ? "" : "none";
   SOM.fechar();
   if (n === 2) modoGlobo(modo);
@@ -607,6 +622,7 @@ function aba(n) {
 }
 $("tab1").onclick = () => aba(1);
 $("tab2").onclick = () => aba(2);
+$("tab3").onclick = () => aba(3);
 
 function iniciaGlobo() {
   const box = $("globoBox");
@@ -994,9 +1010,8 @@ $("m3d").onclick = () => modoGlobo("3d");
 $("sacudir").onclick = () => { if (modo === "real") sacodeReal(); else if (globo) globo.sacode(); };
 
 // jukebox
-(function jukebox() {
-  const jb = $("jb");
-  MUSICAS.forEach((m, i) => {
+function montaJukebox(jb, lista) {
+  lista.forEach((m, i) => {
     const d = document.createElement("div"); d.className = "disco";
         d.innerHTML = '<div class="vinil"></div><div class="tx"><b></b><small></small><div class="dedic"></div></div><div class="acoes"></div>';
     d.querySelector("b").textContent = m.titulo;
@@ -1010,7 +1025,9 @@ $("sacudir").onclick = () => { if (modo === "real") sacodeReal(); else if (globo
     }
     jb.appendChild(d);
   });
-})();
+}
+montaJukebox($("jb"), MUSICAS);
+montaJukebox($("jb3"), MUSICAS_NATAL);
 function tocaMusica(m, d, b) {
   if (tocando && discoTocando === d) { tocando.pause(); d.classList.remove("toca"); b.textContent = "▶ Tocar"; tocando = null; discoTocando = null; tocar(); return; }
   if (tocando) { tocando.pause(); discoTocando.classList.remove("toca"); const ob = discoTocando.querySelector("button"); if (ob) ob.textContent = "▶ Tocar"; }
