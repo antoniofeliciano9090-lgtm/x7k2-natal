@@ -24,10 +24,12 @@ button{font-family:inherit;color:inherit}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--r3)}
 
 /* abertura */
-.tela{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;color:#fff3e4;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,rgba(255,170,200,.3),transparent 62%),linear-gradient(rgba(50,12,30,.5),rgba(24,8,16,.78));transition:opacity 1s,visibility 1s}
-.tela::before{content:"";position:absolute;inset:-20px;z-index:-1;background:url(fotos/fundo-sala.jpg) center/cover;filter:blur(8px) brightness(.62)}
+.tela{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px 24px calc(24px + min(33.4vw,20vh));color:#fff3e4;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,rgba(255,170,200,.3),transparent 62%),linear-gradient(rgba(50,12,30,.5),rgba(24,8,16,.78));transition:opacity 1s,visibility 1s}
+.tela::before{content:"";position:absolute;inset:-30px;z-index:-2;background:url(fotos/fundo-inicio.jpg) center/cover;filter:blur(16px) brightness(.55) saturate(1.1)}
+.tela::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(33.4vw,20vh);z-index:-1;background:url(fotos/fundo-inicio.jpg) center bottom/contain no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 18%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
+@media(max-height:760px){.panda{width:88px;height:88px;padding:6px}.tela{gap:6px}.tela h1{font-size:clamp(3rem,14vw,4.4rem)}.prop{font-size:1.15rem;margin:2px 0}}
 .tela.some{opacity:0;visibility:hidden;pointer-events:none}
-.panda{width:128px;height:128px;padding:10px;border-radius:50%;border:1px solid var(--ouro);background:rgba(255,240,245,.12);filter:drop-shadow(0 8px 18px rgba(255,110,160,.4))}
+.panda{flex:none;width:128px;height:128px;padding:10px;border-radius:50%;border:1px solid var(--ouro);background:rgba(255,240,245,.12);filter:drop-shadow(0 8px 18px rgba(255,110,160,.4))}
 .tela h1{font-family:var(--mao);font-weight:700;font-size:clamp(3.4rem,18vw,6rem);line-height:1;color:#fff3e4;text-shadow:0 0 22px rgba(255,200,120,.55),3px 3px 0 rgba(255,143,181,.5)}
 .peq{opacity:.85}
 .tela .assina{color:var(--ouro)}
@@ -163,6 +165,26 @@ main{padding-bottom:96px}
 .disco .dedic{font-family:var(--mao);font-size:1.25rem;margin-top:3px;line-height:1.1;color:#ffe2ec}
 .disco .acoes{display:flex;flex-direction:column;gap:6px}
 .disco .acoes button,.disco .acoes a{border:1px solid var(--ouro);background:rgba(36,18,30,.7);color:#fff3e4;border-radius:999px;padding:7px 12px;font-size:.85rem;cursor:pointer;text-decoration:none;text-align:center}
+/* feed estilo rede social */
+.feed{max-width:430px;margin:18px auto 0;display:grid;gap:22px;text-align:left}
+.post{background:rgba(255,250,245,.96);color:#3a2230;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.post .top{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.post .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ffc2d6,#ff6fa0);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.post .nm{font-weight:600;font-size:.95rem;line-height:1.1}
+.post .nm small{display:block;font-weight:400;opacity:.65;font-size:.76rem}
+.post .fimg{position:relative;background:#1b1418;line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.post .fimg img{width:100%;height:auto!important;max-height:none;display:block;pointer-events:none;-webkit-user-drag:none}
+.post .coracao{position:absolute;left:50%;top:50%;font-size:5rem;line-height:1;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
+.post .coracao.on{animation:pulaCor .8s ease-out}
+@keyframes pulaCor{0%{transform:translate(-50%,-50%) scale(0);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}60%{transform:translate(-50%,-50%) scale(.95);opacity:1}100%{transform:translate(-50%,-60%) scale(1.05);opacity:0}}
+.post .acoesP{display:flex;align-items:center;gap:12px;padding:9px 12px 2px}
+.post .like{border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;padding:2px;color:#3a2230;transition:transform .15s}
+.post .like.on{color:#ff3b6b;transform:scale(1.12)}
+.post .qtd{font-size:.88rem;font-weight:600}
+.post .leg{padding:2px 12px 12px;font-size:.92rem;line-height:1.3}
+.post .leg:empty{display:none}
+.post .acoesP{padding-bottom:10px}
+.feedfim{margin:22px 0 0;opacity:.8;font-size:.95rem}
 /* mural de fotos */
 .mural-t{font-family:var(--mao);font-size:2.2rem;line-height:1.1;margin:44px 0 2px;text-shadow:0 0 18px rgba(255,200,120,.45)}
 .mural-s{font-size:.98rem;opacity:.88;margin:0 auto 14px;max-width:320px}
@@ -248,6 +270,11 @@ main{padding-bottom:96px}
   <p class="sub">As que tocam no nosso Natal. Toque no disco. 🎄</p>
   <div class="jb" id="jb3"></div>
   <p class="amor">Que todo Natal da gente tenha trilha sonora. ❤</p>
+
+  <p class="mural-t">Nosso feed</p>
+  <p class="mural-s">Role para baixo. Toque duas vezes para curtir. 💗</p>
+  <div class="feed" id="feed"></div>
+  <p class="feedfim">Você chegou ao fim do feed. 🐼</p>
 </section>
 
 <div class="fundo" id="modal">
@@ -419,7 +446,7 @@ function tocar() { if (mudo || semMusica) return; audio.play().catch(() => {}); 
 const audio = new Audio(MUSICA);
 audio.loop = true; audio.volume = 0.5;
 audio.onerror = () => { semMusica = true; };
-$("comecar").onclick = () => { $("intro").classList.add("some"); ac(); SOM.inicio(); tocar(); atualiza(); };
+$("comecar").onclick = () => { try { localStorage.setItem("natal_visto", "1"); } catch (e) {} $("intro").classList.add("some"); ac(); SOM.inicio(); tocar(); atualiza(); };
 $("som").onclick = () => {
   mudo = !mudo;
   $("som").textContent = mudo ? "🔇" : "🔊";
@@ -533,6 +560,18 @@ PRESENTES.forEach((p, i) => {
   $("presentes").appendChild(c);
 });
 
+// quem já abriu o site antes: tudo liberado (fotos nítidas, presentes abertos, estrela acesa)
+// para ver a experiência do zero de novo, abra o link com ?zerar no final
+let JA = false;
+try {
+  if (/[?&]zerar/.test(location.search)) localStorage.removeItem("natal_visto");
+  JA = localStorage.getItem("natal_visto") === "1";
+} catch (e) {}
+if (JA) {
+  acesa = true;
+  MEMORIAS.forEach((_, i) => { vistas.add(i); pols[i].classList.add("vista"); });
+  document.querySelectorAll("#presentes .caixa").forEach((c, i) => { abertos.add(i); c.classList.add("aberta"); c.textContent = "💗"; });
+}
 function atualiza() {
   const total = MEMORIAS.length + PRESENTES.length, feito = vistas.size + abertos.size, ok = feito === total;
   $("estrela").classList.toggle("pronta", ok);
@@ -599,6 +638,10 @@ const MUSICAS_NATAL = [
   { titulo: "Snowman", artista: "Sia", dedic: "Para o nosso globo de neve.", arquivo: "musicas/snowman.mp3" },
   { titulo: "2000 Miles", artista: "Pretenders", dedic: "", arquivo: "musicas/2000-miles.mp3" },
   { titulo: "Merry Christmas", artista: "Ed Sheeran & Elton John", dedic: "", arquivo: "musicas/merry-christmas.mp3" }
+];
+// EDITE AQUI: as fotos do feed (pasta fotos/feed/). "leg" é a legenda (pode deixar vazia).
+const FEED = [
+  { src: "fotos/feed/f01.jpg", leg: "Só isso que eu queria" }
 ];
 const FRASES = [
   "Dentro desse globo cabe um Natal inteiro. O melhor dele é você.",
@@ -1031,6 +1074,28 @@ function montaJukebox(jb, lista) {
 }
 montaJukebox($("jb"), MUSICAS);
 montaJukebox($("jb3"), MUSICAS_NATAL);
+
+// feed: rolagem vertical, curtir com toque duplo
+(function montaFeed() {
+  const box = $("feed"); if (!box) return;
+  FEED.forEach((f, i) => {
+    const p = document.createElement("article"); p.className = "post";
+    p.innerHTML = '<div class="top"><div class="av">🐼</div><div class="nm">nosso feed<small></small></div></div>' +
+      '<div class="fimg"><img alt="Foto ' + (i + 1) + '" draggable="false" loading="lazy"><div class="coracao">❤️</div></div>' +
+      '<div class="acoesP"><button class="like" aria-label="Curtir">♡</button><span class="qtd"></span></div><div class="leg"></div>';
+    p.querySelector("img").src = f.src;
+    p.querySelector(".leg").textContent = f.leg || "";
+    p.querySelector(".nm small").textContent = f.data || new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+    const lk = p.querySelector(".like"), qt = p.querySelector(".qtd"), cor = p.querySelector(".coracao");
+    let curtiu = false;
+    const poe = on => { curtiu = on; lk.classList.toggle("on", on); lk.textContent = on ? "♥" : "♡"; qt.textContent = on ? "Você curtiu" : ""; };
+    const burst = () => { cor.classList.remove("on"); void cor.offsetWidth; cor.classList.add("on"); try { if (typeof mudo === "undefined" || !mudo) { nota(1319, 0, .5, .07); nota(1760, .08, .6, .05); } } catch (e) {} };
+    lk.onclick = () => { poe(!curtiu); if (curtiu) burst(); };
+    let ult = 0;
+    p.querySelector(".fimg").addEventListener("click", () => { const t = Date.now(); if (t - ult < 350) { if (!curtiu) poe(true); burst(); ult = 0; } else ult = t; });
+    box.appendChild(p);
+  });
+})();
 function tocaMusica(m, d, b) {
   if (tocando && discoTocando === d) { tocando.pause(); d.classList.remove("toca"); b.textContent = "▶ Tocar"; tocando = null; discoTocando = null; tocar(); return; }
   if (tocando) { tocando.pause(); discoTocando.classList.remove("toca"); const ob = discoTocando.querySelector("button"); if (ob) ob.textContent = "▶ Tocar"; }
