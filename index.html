@@ -170,8 +170,9 @@ main{padding-bottom:96px}
 .fc{position:absolute;inset:0;padding:10px 10px 0;background:#fffaf5;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .35s;cursor:grab;display:flex;flex-direction:column;will-change:transform}
 .fc.arrasta{transition:none;cursor:grabbing}
 .fc .im{flex:1;min-height:0;background:#1b1418;overflow:hidden;border-radius:2px}
-.fc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
-.fc.ct img{object-fit:contain}
+.fc img,.fc video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.fc.ct img,.fc.ct video{object-fit:contain}
+.fc.pale .im{background:#e2ece6}
 .fc .rod{height:44px;display:flex;align-items:center;justify-content:center;font-family:var(--mao);font-weight:700;font-size:1.35rem;color:#a14b6c}
 .pilha.toca .fc:first-child{animation:batida 1.6s ease-in-out infinite alternate}
 .mctl{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0 6px}
@@ -238,7 +239,7 @@ main{padding-bottom:96px}
   <p class="mural-t">Fotinhas nossas</p>
   <p class="mural-s">Veja enquanto escuta alguma coisa. 🥰</p>
   <div class="pilha" id="pilha"></div>
-  <div class="mctl"><button id="mAnt" aria-label="Foto anterior">‹</button><span id="mCont">1 / 13</span><button id="mProx" aria-label="Próxima foto">›</button><button id="mAuto">▶ Passar sozinho</button></div>
+  <div class="mctl"><button id="mAnt" aria-label="Foto anterior">‹</button><span id="mCont">1 / 15</span><button id="mProx" aria-label="Próxima foto">›</button><button id="mAuto">▶ Passar sozinho</button></div>
   <p class="mdica">Arraste a foto para o lado, ou toque nela.</p>
 </section>
 
@@ -595,7 +596,9 @@ const MUSICAS = [
 const MUSICAS_NATAL = [
   { titulo: "All I Want for Christmas Is You", artista: "Mariah Carey", dedic: "Meu único desejo de Natal é você.", arquivo: "musicas/all-i-want.mp3" },
   { titulo: "True Colors", artista: "Cyndi Lauper", dedic: "Eu amo as suas cores de verdade.", arquivo: "musicas/true-colors.mp3" },
-  { titulo: "Snowman", artista: "Sia", dedic: "Para o nosso globo de neve.", arquivo: "musicas/snowman.mp3" }
+  { titulo: "Snowman", artista: "Sia", dedic: "Para o nosso globo de neve.", arquivo: "musicas/snowman.mp3" },
+  { titulo: "2000 Miles", artista: "Pretenders", dedic: "", arquivo: "musicas/2000-miles.mp3" },
+  { titulo: "Merry Christmas", artista: "Ed Sheeran & Elton John", dedic: "", arquivo: "musicas/merry-christmas.mp3" }
 ];
 const FRASES = [
   "Dentro desse globo cabe um Natal inteiro. O melhor dele é você.",
@@ -1041,6 +1044,7 @@ function tocaMusica(m, d, b) {
 <script>
 (function () {
   const FOTOS = [
+    { v: "fotos/mural/pachirisu.mp4", ct: 1 }, { s: "fotos/mural/corujas.jpg", ct: 1, pale: 1 },
     { s: "fotos/mural/m01.jpg", ct: 1 }, { s: "fotos/mural/m02.jpg" }, { s: "fotos/mural/m03.jpg" }, { s: "fotos/mural/m04.jpg" },
     { s: "fotos/mural/m05.jpg" }, { s: "fotos/mural/m06.jpg", ct: 1 }, { s: "fotos/mural/m07.jpg", ct: 1 }, { s: "fotos/mural/m08.jpg" },
     { s: "fotos/mural/m09.jpg" }, { s: "fotos/mural/m10.jpg" }, { s: "fotos/mural/m11.jpg" }, { s: "fotos/mural/m12.jpg" }, { s: "fotos/mural/m13.jpg" }
@@ -1050,8 +1054,9 @@ function tocaMusica(m, d, b) {
   const N = FOTOS.length, ROT = [-3, 2.5, -1.5, 3.5, -2.5, 1.5, -3.5, 2];
   let ordem = FOTOS.map((_, i) => i), cards = [], forcado = false, arrastando = false;
   FOTOS.forEach((f, i) => {
-    const c = document.createElement("div"); c.className = "fc" + (f.ct ? " ct" : "");
-    c.innerHTML = '<div class="im"><img src="' + f.s + '" alt="Foto ' + (i + 1) + '" draggable="false"' + (i > 2 ? ' loading="lazy"' : "") + '></div><div class="rod">♥</div>';
+    const c = document.createElement("div"); c.className = "fc" + (f.ct ? " ct" : "") + (f.pale ? " pale" : "");
+    const midia = f.v ? '<video src="' + f.v + '" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>' : '<img src="' + f.s + '" alt="Foto ' + (i + 1) + '" draggable="false"' + (i > 3 ? ' loading="lazy"' : "") + '>';
+    c.innerHTML = '<div class="im">' + midia + '</div><div class="rod">♥</div>';
     pilha.appendChild(c); cards.push(c);
   });
   function layout() {
